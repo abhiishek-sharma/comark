@@ -264,6 +264,21 @@ describe('renderAnsiFromDocument', () => {
       expect(out).toContain('app.ts')
       expect(out).toContain('const x = 1')
     })
+
+    it('keeps the indentation of the first line', async () => {
+      const out = await plain('```\n    return x\n  end\n```')
+      expect(out).toBe('```\n    return x\n  end\n```\n')
+    })
+
+    it('keeps the indentation of the first line inside a list item', async () => {
+      const out = await plain('- item\n\n  ```\n    return x\n  end\n  ```')
+      expect(out).toBe('• item\n  ```\n    return x\n  end\n  ```\n')
+    })
+
+    it('drops blank lines around the code', async () => {
+      const out = await plain('```\n\n  \n  a\n\n```')
+      expect(out).toBe('```\n  a\n```\n')
+    })
   })
 
   describe('code highlight', () => {

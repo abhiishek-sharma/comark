@@ -85,7 +85,12 @@ export const pre: NodeHandler = (node, state) => {
     codeNode?.[0] === 'code' &&
     (codeNode.slice(2) as Node[]).some((c) => !isString(c) && (c as ElementNode)[0] === 'span')
 
-  const code = isHighlighted ? renderHighlighted(codeNode!, Boolean(colors)) : textContent(node).trim()
+  // Drop blank lines around the code, but keep the indentation of its first line.
+  const code = isHighlighted
+    ? renderHighlighted(codeNode!, Boolean(colors))
+    : textContent(node)
+        .trimEnd()
+        .replace(/^(?:[^\S\n]*\n)+/, '')
 
   return '```' + (header || '\n') + code + '\n```\n\n'
 }
