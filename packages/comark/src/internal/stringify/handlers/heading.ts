@@ -54,5 +54,8 @@ export async function heading(node: ElementNode, state: State) {
     return content + suffix + '\n' + (level === 1 ? '===' : '---') + state.context.blockSeparator
   }
 
+  // A trailing run of `#` after a space reads as the closing sequence and is dropped.
+  if (!suffix) content = content.replace(/(^|[ \t])(#+[ \t]*)$/, '$1\\$2')
+
   return '#'.repeat(level) + ' ' + content + suffix + state.context.blockSeparator
 }

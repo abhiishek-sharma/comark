@@ -36,6 +36,24 @@ describe('code fence selection', () => {
   })
 })
 
+describe('heading that ends with #', () => {
+  it.each([
+    ['## Learn C \\#', '## Learn C \\#'],
+    ['### \\#', '### \\#'],
+    ['# a \\##', '# a \\##'],
+    ['# **Learn** \\#', '# **Learn** \\#'],
+    // Not a closing sequence, so nothing to escape.
+    ['# C#', '# C#'],
+    ['# a #b', '# a #b'],
+    ['# `a #`', '# `a #`'],
+    ['# a # {.x}', '# a # {.x}'],
+  ])('keeps the text of %s', async (md, expected) => {
+    const { t1, t2, rendered } = await roundTrip(md)
+    expect(rendered.trim()).toBe(expected)
+    expect(t2.nodes).toEqual(t1.nodes)
+  })
+})
+
 describe('inline code fence selection', () => {
   const cases: Record<string, string> = {
     'a lone backtick': 'Type `` ` `` to start code.',
