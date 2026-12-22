@@ -64,7 +64,7 @@ Returns a `ComarkPlugin` that extracts title and description metadata from top-l
 Results are stored at `tree.meta.title` and `tree.meta.description`. Neither field is set when the corresponding node is absent or does not match the configured tag.
 
 ::tip
-The plugin checks only the node **immediately after** the title. Any non-matching node between them skips description extraction.
+The plugin checks only the node **immediately after** the title. Any non-matching node between them, other than an HTML comment or a thematic break, skips description extraction.
 ::
 
 ---

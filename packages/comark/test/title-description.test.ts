@@ -55,6 +55,26 @@ describe('title-description plugin', () => {
     expect(tree.meta.description).toBe('Just a paragraph.')
   })
 
+  it('skips HTML comments before the title and the description', async () => {
+    const md = '<!-- markdownlint-disable MD013 -->\n# My Page Title\n\n<!-- intro -->\n\nThe description.\n'
+    const tree = await parseMarkdown(md, { plugins: [titleDescription()] })
+
+    expect(tree.meta.title).toBe('My Page Title')
+    expect(tree.meta.description).toBe('The description.')
+  })
+
+  it('keeps skipped comments in the tree when remove: true', async () => {
+    const md = '<!-- lint -->\n# My Page Title\n\n<!-- intro -->\n\nThe description.\n\nBody.\n'
+    const tree = await parseMarkdown(md, { plugins: [titleDescription({ remove: true })] })
+
+    expect(tree.meta.title).toBe('My Page Title')
+    expect(tree.nodes).toEqual([
+      [null, {}, ' lint '],
+      [null, {}, ' intro '],
+      ['p', {}, 'Body.'],
+    ])
+  })
+
   it('disables title extraction with titleTag: false', async () => {
     const md = 'Just a paragraph.\n'
     const tree = await parseMarkdown(md, { plugins: [titleDescription({ titleTag: false })] })

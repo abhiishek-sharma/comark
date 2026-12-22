@@ -94,8 +94,11 @@ export default defineComarkPlugin<TitleDescriptionOptions, { title?: string; des
     post(state) {
       const nodes = state.tree.nodes
 
-      // Top-level content nodes: skip raw text nodes and <hr>
-      const contentNodes = nodes.filter((node) => Array.isArray(node) && getTag(node) !== 'hr')
+      // Top-level content nodes: skip raw text nodes, comments, and <hr>
+      const contentNodes = nodes.filter((node) => {
+        const tag = getTag(node)
+        return tag !== null && tag !== 'hr'
+      })
 
       let titleNodeIndex = -1
       let descriptionNodeIndex = -1
